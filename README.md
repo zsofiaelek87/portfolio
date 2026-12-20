@@ -22,7 +22,7 @@ An automated short-video production and posting engine built for one operator
 
 ### [Recruit Lead Engine](projects/recruit-lead-engine.md)
 
-A local CRM that scores, prioritizes, and drafts outreach for IT recruitment leads
+Local CRM for IT recruitment outreach into Western Europe — no paid APIs
 
 <sub>TypeScript — 18 write-ups</sub>
 
