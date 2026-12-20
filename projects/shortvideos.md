@@ -7,28 +7,28 @@
 
 <!-- portfolio:overview -->
 
-> An automated short-video production and posting engine for solo creators
+> An automated short-video production and posting engine built for one operator
 
 ## What it is
 
-Keeping a short-video channel running consistently is a scheduling, scripting, and distribution problem that compounds quickly for one person. This system automates the full pipeline from content selection through narration and posting, with logic that tracks what has already been said and chooses what to publish next. It is built for a single operator who wants the channel to run without daily intervention.
+Producing short video content consistently is a scheduling, scripting, and distribution problem all at once. This system automates the full pipeline from content selection through narration, video assembly, and platform-timed posting. It is built for a solo operator who wants the output of a production workflow without a team running it.
 
 ## How it works
 
-1. A planner selects the next topic using a reach-first posting strategy built into its scheduling logic.
-2. A queue layer checks what has already been covered so the same ground is never repeated across episodes.
-3. A narration engine scripts the piece and flags claims it cannot verify with explicit uncertainty markers.
-4. A production engine assembles the final video autonomously without manual rendering steps.
-5. Audience retention signals feed back into future content selection to weight what viewers finish watching.
-6. The finished video is posted according to the planner's schedule, with all state persisted so the system survives being switched off and restarted.
+1. A queue tracks what has already been said and selects new content without repeating itself.
+2. Audience retention signals feed back into which video formats get prioritized next.
+3. A narration layer generates voiceover and flags low-confidence segments rather than guessing silently.
+4. A shuffle algorithm produces a provably fair content order across the posting schedule.
+5. The video production engine assembles and renders clips without manual intervention.
+6. The planner schedules posts according to a reach-first strategy, timing delivery for maximum distribution.
 
 ## What makes it interesting
 
-- Persistent state across restarts: the system writes enough state to disk that a hard stop does not lose queue position, posting history, or in-progress production work.
-- Idempotent queue memory: the queue tracks its own output history and will not re-surface content it has already dispatched, preventing accidental repeats.
-- Calibrated narration uncertainty: the scripting layer distinguishes what it knows from what it is inferring and surfaces that distinction in the delivered audio rather than papering over it.
-- Verifiable shuffle fairness: the content shuffle algorithm produces a proof of its own ordering so the distribution can be audited rather than trusted blindly.
-- Retention-weighted selection: audience completion data loops back into the planner, so topics are ranked by demonstrated keep-watching behaviour rather than assumed appeal.
+- Queue memory prevents repeated output by tracking prior content state across runs.
+- Retention-aware selection uses real audience behavior to influence future video choices rather than relying on static rules.
+- Narration uncertainty is surfaced explicitly — the system annotates what it is not confident about instead of proceeding silently.
+- Shuffle fairness is verifiable: the algorithm produces a proof of its own ordering, not just a random result.
+- Voice comprehension was validated against real broadcast audio, not synthetic test cases.
 
 ## Stack
 
