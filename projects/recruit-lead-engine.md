@@ -7,32 +7,32 @@
 
 <!-- portfolio:overview -->
 
-> A local CRM that scores, prioritizes, and drafts outreach for IT recruitment leads
+> Local CRM for IT recruitment outreach into Western Europe — no paid APIs
 
 ## What it is
 
-Finding the right hiring contacts at the right companies is slow, manual work for a solo recruiter expanding into a new market. Recruit Lead Engine centralizes that work: it scores company leads by hiring signals, identifies contacts, and generates outreach drafts ready to send through Outlook. It is built for a single operator who wants sales intelligence without paid APIs or vendor lock-in.
+Finding the right hiring managers at target companies and reaching them without sounding automated is slow manual work. Recruit Lead Engine is a self-hosted sales intelligence tool built for a solo IT recruitment operation expanding into Western Europe. It scores company leads, identifies contacts, generates outreach drafts, and tracks the full send cycle from a hosted dashboard backed by local scripts.
 
 ## How it works
 
-1. Companies are added via a local JSON file and scanned to produce scored lead records.
-2. A scoring engine rates each company 0–100 across signals like open role count, role age, tech stack difficulty, and company size.
-3. A contact-finder script identifies individuals to reach at priority companies.
-4. Outreach drafts are generated per contact and queued for review in a hosted Firebase UI.
-5. Reviewed messages are sent in small batches through a local PowerShell script via Outlook Web.
-6. A daily action queue surfaces the next tasks based on lead tier and outreach status.
+1. Companies are added via a manual import file and scanned by a scoring engine that grades them A–C on signals like open role count, role age, tech stack difficulty, and company size.
+2. A daily action queue is generated from scored leads, telling the operator who to contact today versus this week.
+3. A local contact-finder script identifies missing contacts per company and writes them into a local JSON store.
+4. Outreach drafts are generated from templates and reviewed in a hosted Firebase UI before anything is queued to send.
+5. Emails are dispatched in small batches from a local PowerShell script through Outlook Web, with a test send reviewed before the live batch.
+6. Outreach status, reply handling, and follow-up timing are tracked in Firestore, with guardrails that prevent duplicate sends and enforce quiet periods.
 
 ## What makes it interesting
 
-- Built-in queue guardrails on contact discovery prevent the same recipient from being contacted redundantly.
-- A deduplication rule in the send pipeline means the engine never dispatches the same email twice.
-- Outreach drafts include validation that blocks malformed or incomplete messages from being queued.
-- Follow-up logic knows when to stop, enforcing a quiet rule that protects every recipient from over-contact.
-- The full stack is static-exportable to Firebase Hosting with all data bundled as JSON, requiring no server at runtime.
+- Deduplication guard built into the send pipeline — the engine refuses to send the same email twice to the same recipient across any session.
+- Follow-up logic knows when to stop, enforcing contact limits rather than relying on the operator to remember.
+- Contact discovery includes queue guardrails that rate-limit how many contacts are surfaced per company, reducing the risk of over-contacting a single organisation.
+- Failure messages are actionable: when a send step breaks (e.g. expired Outlook session), the output tells the operator the exact recovery command rather than a generic error.
+- The entire dashboard is a static Next.js export — no server process required in production, deployed to Firebase Hosting for free.
 
 ## Stack
 
-TypeScript · Next.js · Firebase Hosting · Firestore · PowerShell · Python
+TypeScript · Next.js · Firebase Hosting · Firestore · Python · PowerShell
 
 <!-- /portfolio:overview -->
 
