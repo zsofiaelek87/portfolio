@@ -10,7 +10,7 @@ A Python bot that measures on-chain liquidity conditions to inform trading decis
 
 ### [Study App](projects/studyapp.md)
 
-A monorepo delivering two Hungarian study apps for primary-school children
+Two Firebase-hosted study apps for children, managed from one GitHub repo
 
 <sub>TypeScript — 6 write-ups</sub>
 
