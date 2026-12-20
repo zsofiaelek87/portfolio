@@ -16,7 +16,7 @@ Two Firebase-hosted study apps for children, managed from one GitHub repo
 
 ### [Short Videos](projects/shortvideos.md)
 
-An automated short-video production and posting engine for solo creators
+An automated short-video production and posting engine built for one operator
 
 <sub>TypeScript — 9 write-ups</sub>
 
