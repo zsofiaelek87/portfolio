@@ -7,32 +7,32 @@
 
 <!-- portfolio:overview -->
 
-> A monorepo delivering two Hungarian study apps for primary-school children
+> Two Firebase-hosted study apps for children, managed from one GitHub repo
 
 ## What it is
 
-Young children learning Hungarian reading and primary science have different needs than generic study tools. This project ships two age-matched quiz apps — one for a 7-year-old, one for a 10-year-old — from a single codebase. A parent dashboard and PIN gate let an adult manage content and track progress without handing over full control.
+Keeping young children engaged with school subjects outside the classroom is hard without tools built to their level. This monorepo ships two separate Hungarian study apps—one for third-grade science, one for early reading—each tailored to a specific child's curriculum. Parents get a PIN-protected dashboard; children get structured daily missions and offline-ready lessons.
 
 ## How it works
 
-1. Lessons and quiz content are authored once in each sub-app's content layer.
-2. A push to main triggers a path-scoped GitHub Actions workflow that deploys only the changed app.
-3. Firebase secrets are injected at build time so no credentials are stored in source.
-4. Each app is served as a single-page application on Firebase Hosting.
-5. A daily mission flow surfaces the next task so the child always knows where to start.
-6. Both apps cache content locally so they work offline on any device.
+1. Content is authored once per sub-app and stored as structured lesson data.
+2. AI-generated content populates lesson worlds to keep the question pool varied.
+3. A daily mission flow guides each child through material step by step.
+4. Quiz and reading exercises run fully offline on any device.
+5. On every push to main, path-filtered GitHub Actions workflows deploy only the changed app.
+6. Firebase Hosting serves each app from its own isolated Firebase project.
 
 ## What makes it interesting
 
-- Path-scoped CI: changes under orsi-studyapp/** and matyi-studyapp/** trigger independent deploy workflows, so a content edit to one app never risks the other.
-- Per-app secret namespacing (ORSI_ / MATYI_ prefixes) isolates Firebase projects and admin PINs across two completely separate deployments from one repo.
-- Configurable storage mode (local vs. firebase) lets each app run fully offline or sync to Firestore without a code change.
-- AI-generated lesson content is integrated into the content pipeline, allowing new material to be authored and pushed live without a rebuild cycle.
-- A PIN-gated parent dashboard provides adult oversight without requiring user accounts or an authentication service.
+- Monorepo with per-app CI: path filters in deploy-orsi.yml and deploy-matyi.yml ensure a change in one app never triggers a deploy of the other.
+- Each app runs against a fully separate Firebase project, with secrets namespaced by prefix (ORSI_ / MATYI_), so credentials and data are never shared between children.
+- PIN-protected parent dashboard built into each app without an external auth service.
+- Offline-first design ensures lessons remain accessible regardless of connectivity.
+- AI-generated content pipeline feeds richer, varied lesson worlds to sustain engagement across repeated sessions.
 
 ## Stack
 
-TypeScript · Firebase Hosting · Firebase · GitHub Actions
+TypeScript · Firebase Hosting · GitHub Actions
 
 <!-- /portfolio:overview -->
 
