@@ -7,28 +7,28 @@
 
 <!-- portfolio:overview -->
 
-> A Python bot that measures on-chain liquidity and fee data to inform trading decisions
+> A Python bot that measures on-chain liquidity conditions to inform trading decisions
 
 ## What it is
 
-Navigating decentralized exchange liquidity is difficult because most available numbers are estimates or stale aggregates. This bot measures actual on-chain pool state, fee flows, and position earnings directly, so trading logic is built on observed reality rather than approximations. It is built for a solo operator running an automated liquidity strategy.
+Automated trading decisions in DeFi depend on data that is easy to misread — headline numbers that hide fee drag, liquidity estimates that ignore real pool depth, and metrics that behave differently on weekends. This bot measures actual on-chain state rather than relying on approximations, so the signals driving each decision reflect what the market is genuinely doing.
 
 ## How it works
 
-1. Pool liquidity and fee tier data are measured from live on-chain sources rather than estimated.
-2. Price gaps and headline metrics are validated to catch figures that quietly misrepresent market conditions.
-3. Position earnings are computed from what a liquidity range actually accrues, not a theoretical yield.
-4. The bot applies time-aware logic so weekend market behaviour is treated differently from weekday sessions.
-5. Pre-registration logic prepares liquidity positions before they are submitted on-chain.
-6. Dashboard snapshots are published on a controlled schedule, decoupled from the measurement pipeline.
+1. Polls on-chain liquidity pools directly to measure real depth instead of using estimated figures.
+2. Reads actual transaction flow to determine which fee tiers are active.
+3. Calculates true earnings for each liquidity position, accounting for fees collected.
+4. Detects price gaps that cross a significance threshold before acting on them.
+5. Applies calendar-aware logic so weekend market behaviour is treated differently from weekday behaviour.
+6. Persists all state so history and position registrations survive a full cold restart.
 
 ## What makes it interesting
 
-- Persistent history survives a cold restart, meaning the bot can resume without re-bootstrapping state from scratch.
-- Headline metric validation catches cases where a reported number is technically correct but behaviorally misleading.
-- Liquidity pools are measured rather than estimated, replacing a common approximation with a direct on-chain read.
-- Fee tier selection is driven by observed flow data rather than a static configuration.
-- Weekend-aware scheduling encodes a deliberate market-regime distinction directly into the bot's decision logic.
+- State is serialised to survive cold restarts, preventing the bot from losing context between runs.
+- Liquidity pool depth is measured from chain data rather than estimated, closing a common source of signal error.
+- Fee tiers are resolved by observing actual flow, not by assuming which tier is dominant.
+- A calendar model distinguishes weekend sessions from weekday sessions to avoid applying the wrong trading assumptions.
+- Dashboard snapshots are published on a controlled schedule rather than on every tick, decoupling display cadence from decision cadence.
 
 ## Stack
 
