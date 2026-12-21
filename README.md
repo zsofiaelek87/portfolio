@@ -34,7 +34,7 @@ WordPress SEO plugin with AI-powered schema generation, content enhancement, and
 
 ### [Polymarket Bot](projects/polymarket-bot.md)
 
-An automated prediction-market trading bot built for Polymarket in Python
+Automated market-making and analysis bot for prediction markets
 
 <sub>Python — 36 write-ups</sub>
 
