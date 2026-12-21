@@ -40,7 +40,7 @@ Automated market-making and analysis bot for prediction markets
 
 ### [Marcus Edge](projects/marcusedge.md)
 
-A self-running market research and trade-rule system for independent analysts
+A self-running research and surveillance system for one independent market analyst
 
 <sub>10 write-ups</sub>
 
