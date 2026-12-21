@@ -70,7 +70,7 @@ Routes rough ideas through a gated PM workflow to reviewed GitHub PRs — semi-a
 
 ### [Deribit Options Bot](projects/deribit-options-bot.md)
 
-Automated options analysis and daily review for Deribit traders
+Automated options analysis and daily review for a solo Deribit trader
 
 <sub>Python — 6 write-ups</sub>
 
