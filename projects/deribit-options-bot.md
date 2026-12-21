@@ -7,28 +7,28 @@
 
 <!-- portfolio:overview -->
 
-> Automated options analysis and daily review for Deribit traders
+> Automated options analysis and daily review for a solo Deribit trader
 
 ## What it is
 
-Discretionary options trading on Deribit requires consistent pre-trade research that is easy to skip or rush. This bot enforces that discipline by grading setups, pulling five years of historical context, and writing its own daily review before any position is considered. It is built for a solo trader who wants a repeatable process without a team.
+Manual options analysis is slow and inconsistent when done from scratch each session. This bot handles data gathering, historical backtesting context, and daily written review for a solo trader working Deribit options. It enforces discipline around data quality so a study either has what it needs or stops and says so.
 
 ## How it works
 
-1. The bot fetches current options data from Deribit and organizes it by instrument lane.
-2. Each lane is graded independently against defined criteria before it is considered tradeable.
-3. Five years of historical data are loaded to give each setup long-run context.
-4. Volatility premium is measured from the data rather than assumed from convention.
-5. If a study lacks the data it needs, the bot refuses clearly rather than proceeding on incomplete input.
-6. At the end of each day the bot composes a structured review of what it saw and decided.
+1. Connect to Deribit and pull options data for the instruments under analysis.
+2. Grade each lane individually rather than treating all options as a single pool.
+3. Verify at least five years of historical data exists before any study proceeds.
+4. Measure realized versus implied volatility to surface the actual premium, not an assumed one.
+5. Refuse to run a study if the required data is absent or incomplete.
+6. Write a structured daily review summarising what the bot found and acted on.
 
 ## What makes it interesting
 
-- Per-lane grading isolates each instrument so a weak setup in one contract cannot contaminate the analysis of another.
-- Hard data-sufficiency checks cause the bot to issue a clear refusal rather than silently degrade to incomplete analysis.
-- Volatility premium is derived by measurement against the historical record, removing the assumption that premium is always present.
-- Five years of historical depth are loaded before any trade is considered, enforcing a long-run view as a system constraint.
-- The self-written daily review creates an auditable log of the bot's own reasoning, not just its outputs.
+- Per-lane grading keeps each options series evaluated on its own merits rather than averaged into a noisy aggregate.
+- A hard five-year data requirement gates every trade study, preventing analysis on thin historical samples.
+- The bot authors its own daily review log, creating a persistent audit trail of its reasoning without manual journaling.
+- Data sufficiency is a first-class check: the system returns a clear refusal rather than silently proceeding on incomplete inputs.
+- Volatility premium is measured empirically by comparing realized and implied volatility, removing the assumption that a premium always exists.
 
 ## Stack
 
