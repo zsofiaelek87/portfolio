@@ -7,28 +7,28 @@
 
 <!-- portfolio:overview -->
 
-> An automated prediction-market trading bot built for Polymarket in Python
+> Automated market-making and analysis bot for prediction markets
 
 ## What it is
 
-Prediction markets reward accurate probability estimates, but quoting them systematically is hard: spreads drift, signals leak future information, and losses are difficult to attribute. This bot automates the full cycle of pricing, position management, and post-trade analysis on Polymarket so a solo operator can run a disciplined book without managing every order by hand.
+Prediction markets reward precise pricing, but quoting illiquid sides and measuring strategy performance without look-ahead bias is harder than it looks. This bot automates market-making on Polymarket, handling position tracking, reward measurement, and spread calibration in a single pipeline. It is built for a solo operator who wants rigorous diagnostics, not just filled orders.
 
 ## How it works
 
-1. Market data is ingested and filtered to identify actionable opportunities, including low-liquidity lanes flagged for revival.
-2. A pricing engine quotes both sides of a market, with explicit logic for the side that attracts little natural interest.
-3. Volatility signals feed into position sizing decisions alongside standard probability estimates.
-4. Every order is tagged with a paper trail at the position level so fills, slippage, and spread impact can be reconstructed later.
-5. A digest layer runs detectors at each stage to catch manipulation attempts the bot is designed to assume will occur.
-6. Post-trade attribution breaks down losses by strategy component and flags retrospective data leakage before any signal is promoted.
+1. The bot scans available markets and identifies sides with thin or absent quotes.
+2. A pricing layer computes spreads, adjusting for detected manipulation signals and known fill skew.
+3. Orders are submitted with per-position paper trails so every outcome can be attributed.
+4. A digest layer runs detectors at each stage to flag anomalous behaviour before it compounds.
+5. Performance is measured using only information the bot held at decision time, preventing look-ahead contamination.
+6. Periodic reviews attribute losses to specific market conditions or strategy segments rather than the portfolio as a whole.
 
 ## What makes it interesting
 
-- Lookahead-leakage guard: a dedicated check ensures no feature used in live pricing could have known the outcome it was trained to predict.
-- Deception-aware pricing model: the quoting engine is designed from the start under the assumption that counterparties will attempt to manipulate its prices.
-- Granular loss attribution: when the strategy underperforms, the system identifies the exact component responsible rather than treating the drawdown as a single event.
-- Behaviour-level position tracking: the audit layer records what the bot knew and decided at each moment, not a full replay of every tick.
-- Detector hooks embedded throughout the digest pipeline, providing continuous integrity checks rather than a single validation pass.
+- Adversarial pricing model: the spread calculation assumes the counterparty is attempting to deceive, building in structural skepticism rather than relying on post-hoc fraud detection.
+- Strict look-ahead prevention: the evaluation framework records only what the bot knew at each timestamp, so backtest results cannot be inflated by future information leaking into past decisions.
+- Per-position audit trail: every open position carries its own log, making it possible to isolate exactly where a losing strategy broke down rather than averaging loss across the book.
+- Detectors embedded at every digest layer: anomaly checks are wired into the data pipeline itself, not bolted on as a reporting step, so bad signals are caught before they reach the pricing logic.
+- Volatility-as-signal layer: a dedicated module treats implied volatility shifts as a primary input rather than background noise, allowing the bot to reprice when market uncertainty changes.
 
 ## Stack
 
