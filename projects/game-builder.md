@@ -11,26 +11,26 @@
 
 ## What it is
 
-Children often want to make games but hit a wall the moment any code appears. Game Builder lets a child type a plain-English description of a game, refines that idea through an AI Prompt Coach, and renders a playable result on-screen in seconds. It is aimed at kids using phones or browsers, with no installation and no programming knowledge needed.
+Children often want to make games but hit an immediate wall the moment any code is involved. Game Builder lets a child type a plain-English idea, refines it through an AI Prompt Coach, and renders a playable game on the spot. It is aimed at kids using phones or browsers, with no install and no prior technical knowledge needed.
 
 ## How it works
 
-1. A child types a sentence describing the game they want to make.
-2. The AI Prompt Coach rewrites or improves the description to make it more specific and game-ready.
-3. The refined prompt is interpreted by local logic, with an optional call to Google Gemini for richer output.
-4. Phaser 3 receives the structured game definition and renders an interactive game in the browser.
-5. The finished build is served as a PWA from Firebase Hosting, so it works on any phone or desktop without an app store.
+1. A child types a free-form description of the game they want to make.
+2. The AI Prompt Coach rewrites and sharpens the idea into a structured game concept.
+3. The app translates the refined concept into Phaser 3 game configuration.
+4. Phaser 3 renders the game directly in the browser with no page reload.
+5. The finished game is immediately playable on the same screen.
 
 ## What makes it interesting
 
-- Graceful API fallback: the app runs entirely on local AI logic when no Gemini key is present, so the experience never breaks for users without a key.
-- Prompt coaching layer sits between raw child input and the game engine, turning vague sentences into structured, renderable game definitions.
-- CI/CD pipeline on every push to main: TypeScript checks, linting, build, and Firebase deploy all run automatically via GitHub Actions.
-- PWA architecture means the game creation tool itself requires no installation and works on the same mobile devices children already have.
+- The AI Prompt Coach layer sits between raw child input and the game engine, acting as a structured translator rather than a direct pass-through.
+- The app runs fully without a Gemini API key by falling back to local AI logic, so the core experience is never gated on an external service.
+- Phaser 3 handles game rendering inside a React 18 app, requiring careful boundary management between React's virtual DOM and Phaser's canvas lifecycle.
+- Every push to main runs TypeScript checks, linting, and a production build before deploying to Firebase Hosting via GitHub Actions, keeping the public URL always in a known-good state.
 
 ## Stack
 
-TypeScript · React 18 · Vite · Tailwind CSS · Phaser 3 · Firebase Hosting · Google Gemini API · GitHub Actions
+React 18 · TypeScript · Vite · Tailwind CSS · Phaser 3 · Firebase Hosting · Google Gemini API · GitHub Actions
 
 <!-- /portfolio:overview -->
 
