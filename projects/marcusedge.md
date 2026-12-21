@@ -5,28 +5,28 @@
 
 <!-- portfolio:overview -->
 
-> A self-running market research and trade-rule system for independent analysts
+> A self-running research and surveillance system for one independent market analyst
 
 ## What it is
 
-Independent market research is time-consuming to keep rigorous: opinions drift from their stated logic, scans require manual effort every day, and suspicious price action is easy to miss. This system encodes trade rules directly in code, runs daily screeners unattended, and forces editorial opinions to show their reasoning. It is built for a solo analyst who wants the discipline of an institutional workflow without a team.
+Tracking market manipulation and forming defensible trade opinions by hand is slow, inconsistent, and hard to audit. This system automates the daily scanning, encodes trade rules directly in code, and forces every editorial opinion to show its reasoning. It is built and operated by a single person.
 
 ## How it works
 
-1. Planning documents are ingested and converted into tracked system logic with explicit state.
-2. Trade rules are expressed as code rather than prose, so they are testable and auditable.
-3. A daily screener runs unattended and surfaces candidates that meet defined criteria.
-4. An automated scanner reconstructs price and volume sequences to flag deliberate market exits.
-5. Editorial opinions are recorded alongside the evidence required to support them.
-6. Results surface through a research dashboard with book journal and bot dashboards combined in one view.
+1. A daily screener runs unattended and surfaces candidates that meet encoded criteria.
+2. An automated scanner reconstructs exit behaviour and flags potential pump-and-dump patterns.
+3. Trade rules are expressed as code rather than prose, making them testable and version-controlled.
+4. Planning documents are converted into tracked system logic so intentions and implementation stay in sync.
+5. A research dashboard with fine-grained move controls lets the analyst step through findings at any resolution.
+6. Editorial opinions are published only when they can display their underlying reasoning.
 
 ## What makes it interesting
 
-- Trade rules live in version-controlled code rather than notes, making every entry and exit condition auditable.
-- Editorial opinions are structurally required to show their work — the system refuses to store a view without its supporting evidence.
-- A forensics methodology for pump-and-dump detection is encoded as a reproducible scanner, not a manual checklist.
-- The automated scanner reconstructs a deliberate market exit from raw data, turning a qualitative judgment into a repeatable signal.
-- The daily screener runs fully unattended, removing the manual step that most solo setups quietly skip.
+- Trade rules live in code rather than notes, creating an auditable and diff-able record of every decision criterion.
+- Opinions are architecturally required to show their work — the system enforces reasoning transparency at the output layer.
+- A forensics methodology for pump-and-dump detection is formalised well enough to drive an automated scanner, not just a checklist.
+- Planning documents feed directly into tracked system logic, closing the gap between intent and running behaviour.
+- The entire scan pipeline runs unattended daily, removing the analyst as a bottleneck in routine surveillance.
 
 <!-- /portfolio:overview -->
 
