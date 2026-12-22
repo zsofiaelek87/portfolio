@@ -76,7 +76,7 @@ Automated options analysis and daily review for a solo Deribit trader
 
 ### [Binance Carry Bot](projects/binance-carry-bot.md)
 
-Automated carry-trade execution that promotes or demotes itself based on its own track record
+Automated carry-trade execution that promotes or demotes itself based on its own history
 
 <sub>Python — 2 write-ups</sub>
 
