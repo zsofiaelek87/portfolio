@@ -7,25 +7,27 @@
 
 <!-- portfolio:overview -->
 
-> Automated carry-trade execution that promotes or demotes itself based on its own track record
+> Automated carry-trade execution that promotes or demotes itself based on its own history
 
 ## What it is
 
-Carry trades on perpetual futures require constant monitoring of funding rates and disciplined position sizing — work that is tedious to do by hand and easy to do inconsistently. This bot handles that loop autonomously, executing trades and then reading its own historical performance to decide how much capital to deploy next. It is built for a solo trader who wants a systematic approach without delegating to a third-party service.
+Carry trades on perpetual futures require constant monitoring and honest self-assessment — two things humans do inconsistently. This bot runs the full loop: it executes trades, records its own track record, and uses that record to decide how much autonomy it deserves next. It is built for a solo operator who wants systematic discipline without a manual review step.
 
 ## How it works
 
-1. The bot polls funding rate data to identify carry opportunities worth entering.
-2. It opens and manages positions according to a defined execution strategy.
-3. After each cycle it logs the outcome to its own track record.
-4. It reads that track record and applies a self-assessment rule to adjust its operating parameters.
-5. Based on that assessment, the trading arm is either promoted to larger size or demoted to smaller size for the next cycle.
+1. Scans perpetual futures markets for carry opportunities based on funding-rate differentials.
+2. Opens and manages positions according to its current operating tier.
+3. Logs every trade outcome to a structured internal track record.
+4. Reads its own performance history to evaluate whether results justify its current level of autonomy.
+5. Promotes itself to wider position limits when the record supports it, or demotes itself when it does not.
+6. Continues the cycle without requiring manual intervention between iterations.
 
 ## What makes it interesting
 
-- Self-promotion logic: the bot reads its own historical results and autonomously decides its next position-sizing tier, removing the need for manual review after each run.
-- Track-record-driven feedback loop: performance data written by the bot is also the input that governs its future behavior, creating a closed control system.
-- The promotion/demotion mechanism acts as a built-in drawdown guard — poor results reduce exposure before losses compound.
+- Self-promotion mechanism: the bot earns expanded trading authority by passing its own performance thresholds, removing the need for manual tier reviews.
+- Track-record-driven decision loop: strategy parameters are derived from the bot's logged history rather than fixed configuration, so the system adapts to its own demonstrated reliability.
+- Autonomous demotion as a safeguard: a poor run shrinks the bot's footprint automatically, bounding drawdown without an operator stepping in.
+- Single-operator design: the architecture assumes no team approval layer, so every guardrail is enforced in code.
 
 ## Stack
 
