@@ -64,7 +64,7 @@ _No description yet._
 
 ### [Dev Team](projects/dev-team.md)
 
-Routes rough ideas through a gated PM workflow to reviewed GitHub PRs — semi-automatically
+Routes rough ideas through a gated PM workflow to reviewed GitHub PRs
 
 <sub>TypeScript — 1 write-up</sub>
 
