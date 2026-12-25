@@ -11,24 +11,24 @@
 
 ## What it is
 
-Tokenized-equity perpetuals are a new and thinly-researched instrument: edge is easy to imagine and hard to verify. This bot runs paper trades on Hyperliquid HIP-3 to measure whether two candidate strategies have real edge before any real capital is committed. Bankroll gates, minimum-size exploration limits, and automatic halt conditions keep the measurement process honest.
+Tokenized-equity perpetuals on Hyperliquid are a new and thinly characterized instrument — it is not yet clear whether a systematic edge exists. This bot runs paper trades against two candidate strategies, measuring their edge under real market conditions while guardrails protect the model bankroll from exploration costs and adverse runs. It is a solo research tool for sizing up a hypothesis before committing real capital.
 
 ## How it works
 
-1. A backfill command seeds 48-hour price references that the strategies use as baselines.
-2. A run-once scan evaluates current market conditions against those references and emits candidate orders.
-3. Sizing logic applies bounded minimum-size exploration so the edge measurement is not distorted by oversized early bets.
-4. Resting limit orders are placed rather than market orders, avoiding price-chasing slippage in paper fills.
-5. A daily digest command aggregates signals, suppressing output when confidence thresholds are not met.
-6. A ledger summary command tracks the running paper-trade record for review against the research benchmarks.
+1. A backfill command seeds price references for the past N hours from Hyperliquid.
+2. A run-once scan evaluates current market conditions against the two active strategies.
+3. Position sizing is bounded to the minimum meaningful size while the edge remains unproven.
+4. Resting limit orders are placed rather than chasing the market price at execution time.
+5. Portfolio, cost, and maintenance gates act as circuit breakers that halt exploration when conditions are unsafe.
+6. A daily digest renders a structured summary of signals, ledger state, and any promoted critical events.
 
 ## What makes it interesting
 
-- Analyst pre-grading: signals from the underlying analysis layer are scored for reliability before they are allowed to trigger sizing decisions.
-- Honest silence over false confidence: the bot emits no output rather than a low-confidence signal, reducing noise in the daily record.
-- Automatic exploration halt: a circuit-breaker stops new exploration when defined conditions are met, protecting the model bankroll from runaway measurement cost.
-- News-aware step-back: the bot detects scheduled news events and withholds orders during windows where adverse fills are likely.
-- Zero runtime dependencies: the entire system runs on the Python standard library, eliminating supply-chain and dependency-management risk.
+- Analyst pre-grading: the signal source is evaluated for reliability before its questions are acted on, preventing blind trust in a noisy input.
+- Bounded minimum-size exploration: position sizes are deliberately floored at the smallest meaningful unit so the edge can be measured without overexposing the bankroll.
+- Explicit stopping rules: the bot encodes conditions under which it ceases exploration entirely, treating a known-bad environment as a first-class state.
+- Honest silence over false confidence: when the bot cannot form a reliable view it emits nothing rather than a low-conviction signal.
+- News-aware step-back: the bot detects scheduled high-impact events and withdraws from the market proactively rather than trading through them.
 
 ## Stack
 
