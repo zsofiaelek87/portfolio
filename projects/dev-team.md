@@ -7,32 +7,32 @@
 
 <!-- portfolio:overview -->
 
-> Routes rough ideas through a gated PM workflow to reviewed GitHub PRs — semi-automatically
+> Routes rough ideas through a gated PM workflow to reviewed GitHub PRs
 
 ## What it is
 
-Turning a vague idea into a merged pull request normally requires a developer to context-switch through requirements gathering, planning, and execution. This orchestrator handles that pipeline end to end, with a PM Gatekeeper that structures the incoming idea before any code is written. It is built for a solo operator who wants to stay in control of merges while automating the tedious steps in between.
+Turning a vague idea into a merged pull request normally requires sustained focus across scoping, planning, and execution—context that is easy to lose. This orchestrator handles that pipeline semi-autonomously: a PM Gatekeeper hardens a rough input into a testable specification before any code runs, and every output lands as a reviewable GitHub PR. It is built for a solo operator who wants to stay in control of merges while offloading the mechanical work in between.
 
 ## How it works
 
-1. An operator submits a rough idea or nontechnical report through the Next.js dashboard.
-2. The PM Gatekeeper separates evidence from unknowns, asks only answerable clarification questions, and produces a testable structured specification.
-3. The plan passes through a requirements gate and a plan gate before any execution begins.
-4. A Node.js worker service running on an Ubuntu VM picks up the approved task and executes it inside a hardened sandbox that holds no orchestrator secrets.
-5. The worker creates a branch and opens a pull request on GitHub via a GitHub App integration.
-6. The operator reviews the PR; automatic merge is available but off by default via the AUTO_MERGE_PRS flag.
+1. An operator submits a raw idea or nontechnical report through the Next.js dashboard.
+2. The PM Gatekeeper separates evidence from unknowns, asks only answerable clarification questions, and produces a structured specification.
+3. The plan passes a requirements gate and a plan gate before any execution begins.
+4. A fresh Codex session plans the work; bounded Codex sessions execute it through a model ladder, with paid API as an explicit capacity-only fallback.
+5. The worker runs the approved plan inside a hardened executor sandbox on an Ubuntu VM, with no orchestrator secrets exposed inside.
+6. Output is committed to a dedicated branch and opened as a GitHub PR, with automatic merge available behind the AUTO_MERGE_PRS flag.
 
 ## What makes it interesting
 
-- Executor sandbox is explicitly isolated from orchestrator secrets (D1), so a runaway task cannot exfiltrate credentials.
-- Hard per-task ceilings on wall-clock time, turns, and tokens prevent runaway cost; dollar figures are display-only estimates rather than enforced limits (D3).
-- Hybrid subscription-first model routing uses a fresh Codex session for planning and a bounded model ladder for execution, with paid API as an explicit capacity-only fallback — not the default path.
-- Spec Assist separates the intake concern from the execution concern: the Gatekeeper converts a nontechnical report into a structured spec so each fresh model context starts with verified, testable requirements.
-- A day-planner integration protects building time, keeping the operator's calendar aware of when the system is running tasks.
+- Hardened executor sandbox (D1): orchestrator secrets are explicitly excluded from the execution environment.
+- Hard per-task ceilings on wall-clock time, turns, and tokens (D3) prevent runaway jobs; cost figures are display-only estimates, never enforcement targets.
+- Hybrid subscription-first model routing: a strong fresh session plans, bounded sessions execute down a model ladder, and paid API fallback is a last-resort capacity policy—not the default.
+- Spec Assist gating: the Gatekeeper must resolve unknowns and produce a testable specification before the plan gate opens, so no Codex context starts from an ambiguous brief.
+- Semi-autonomous by design (D4): PR merge always requires operator approval, with auto-merge opt-in rather than opt-out.
 
 ## Stack
 
-TypeScript · Next.js · Node.js · Firebase Firestore · Firebase Authentication · GitHub Apps · Anthropic · pnpm · systemd · Ubuntu
+TypeScript · Next.js · Node.js · Firebase · Firestore · Firebase Authentication · GitHub Apps · Anthropic · pnpm · Ubuntu
 
 <!-- /portfolio:overview -->
 
